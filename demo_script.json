@@ -1,0 +1,14 @@
+{
+  "title": "30 kun turnik: nimadan boshlash kerak?",
+  "description": "Turnik chellenjini oddiy rejadan boshlang.",
+  "hashtags": ["#turnik", "#chellenj"],
+  "scenes": [
+    {"narration": "Oʻttiz kun har kuni turnikka chiqsangiz nima boʻladi?", "caption": "30 kun turnik. Tayyormisiz?", "pose": "pullup"},
+    {"narration": "Birinchi kunlari qiyin boʻladi va tashlab qoʻygingiz keladi.", "caption": "Boshida hamma qiynaladi", "pose": "sad"},
+    {"narration": "Sir shundaki, koʻp emas, toʻgʻri bajarish kerak.", "caption": "Koʻp emas, toʻgʻri qiling", "pose": "think"},
+    {"narration": "Beshta yondashuv qiling va orasida bir daqiqa dam oling.", "caption": "5 yondashuv, 1 daqiqa dam", "pose": "pushup"},
+    {"narration": "Yaxshi uxlang, chunki dam olish ham mashqning bir qismi.", "caption": "Uyqu ham mashqning qismi", "pose": "sleep"},
+    {"narration": "Har kuni natijangizni yozib boring.", "caption": "Natijani yozib boring", "pose": "read"},
+    {"narration": "Siz hozir necha marta tortila olasiz? Izohda yozing!", "caption": "Necha marta tortilasiz? Yozing!", "pose": "happy"}
+  ]
+}
