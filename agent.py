@@ -12,6 +12,7 @@ import tempfile
 from datetime import datetime, timezone
 
 import brain
+import hidden
 import instagram
 import video
 import voice
@@ -64,7 +65,12 @@ def main():
     profile = load("config.json", {})[args.profile]
     history = load("history.json", [])
 
-    if args.demo:
+    # "hidden" kanali ssenariyni miyadan olmaydi: yashirin narsa topishmog'ini o'zi chizadi (hidden.py)
+    illusions = profile.get("kind") == "hidden"
+    script = None
+    if illusions:
+        pass
+    elif args.demo:
         script = load("demo_script.json", None)
     else:
         script = brain.write_script(profile, [h["title"] for h in history], args.topic)
@@ -72,16 +78,23 @@ def main():
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     outdir = os.path.join(ROOT, "out", f"{stamp}-{args.profile}")
     os.makedirs(outdir, exist_ok=True)
-    save(os.path.join(outdir, "script.json"), script)
-    print("Ssenariy:", script["title"], flush=True)
-
-    path = make_video(script, profile["voice"], outdir, args.demo)
+    if illusions:
+        script, path = hidden.make(history, outdir, args.demo, profile["voice"], args.topic)
+    else:
+        save(os.path.join(outdir, "script.json"), script)
+        print("Ssenariy:", script["title"], flush=True)
+        path = make_video(script, profile["voice"], outdir, args.demo)
+    if illusions:
+        save(os.path.join(outdir, "script.json"), script)
+        print("Ssenariy:", script["title"], flush=True)
     print("Video tayyor:", path, flush=True)
     if args.demo:
         return 0
 
     caption = f"{script['description']}\n\n{' '.join(script['hashtags'])}".strip()
     entry = {"date": stamp, "profile": args.profile, "title": script["title"]}
+    if script.get("type"):
+        entry["type"] = script["type"]
 
     if args.profile == "youtube":
         if youtube.configured():

@@ -1,0 +1,16 @@
+{
+  "youtube": {
+    "niche": "psychology and everyday habits, for a US audience",
+    "language": "American English",
+    "voice": "en-US-ChristopherNeural",
+    "tags": ["psychology", "habits", "self improvement", "stickman"],
+    "privacy": "private"
+  },
+  "instagram": {
+    "kind": "hidden",
+    "niche": "optik illuziyalar va ko'z testlari (o'zbek auditoriyasi)",
+    "language": "Uzbek (Latin script), natural spoken style",
+    "voice": "uz-UZ-SardorNeural",
+    "publish": true
+  }
+}
